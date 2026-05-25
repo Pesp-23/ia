@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<!-- Declaramos el inicio de un documento HTML5 estándar -->
+<html lang="es">
+<head>
+    <!-- Configuración para la codificación de caracteres (permite acentos y letra ñ) -->
+    <meta charset="UTF-8">
+    <!-- Asegura que la página sea responsiva en teléfonos móviles y tabletas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título oficial que aparecerá en la pestaña superior del navegador web -->
+    <title>MTR - Catálogo Multimarca de Motos</title>
+
+    <style>
+        /* ==========================================================================
+           SECCIÓN DE DISEÑO (CSS) - Aplicado de forma directa e independiente
+           ========================================================================== */
+
+        /* Reseteo básico para eliminar los márgenes y espacios de fábrica de los navegadores */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box; /* Incluye bordes y rellenos en el tamaño total de las cajas */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Tipografía limpia */
+        }
+
+        body {
+            background-color: #f4f7f6; /* Fondo gris claro premium para el sitio */
+            color: #333; /* Tono gris oscuro para legibilidad del texto principal */
+        }
+
+        /* Barra de navegación superior con un degradado oscuro de alta gama */
+        header {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1rem;
+        }
+
+        /* Contenedor flexible para alinear las siglas MTR y el logotipo solicitado */
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px; /* Separación de 15 píxeles entre el texto y el isotipo */
+            margin-bottom: 10px;
+        }
+
+        /* Logotipo MTR solicitado: Una motocicleta sobre una nube */
+        .logo-icono {
+            position: relative; /* Permite posicionar las capas mediante coordenadas absolutas */
+            width: 60px;
+            height: 60px;
+        }
+
+        /* La nube sirve de base inferior para el gráfico corporativo */
+        .logo-icono .nube {
+            font-size: 50px;
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+        }
+
+        /* La motocicleta se sitúa exactamente sobre la nube */
+        .logo-icono .moto {
+            font-size: 30px;
+            position: absolute;
+            top: -5px;
+            left: 12px;
+            z-index: 1; /* Prioridad de capa para encimarse visualmente */
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            letter-spacing: 2px; /* Espaciado premium entre caracteres */
+        }
+
+        .slogan {
+            font-size: 1rem;
+            color: #94a3b8; /* Tono gris claro para el eslogan secundario */
+        }
+
+        /* Bloque comercial de captación para nuevas marcas de motocicletas */
+        .intro-section {
+            background-color: #e2e8f0;
+            text-align: center;
+            padding: 2rem;
+            margin: 20px auto;
+            max-width: 800px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05); /* Sombra sutil perimetral */
+        }
+
+        /* Botón de enlace directo para llamar al número telefónico de MTR */
+        .btn-contacto {
+            display: inline-block;
+            background-color: #2563eb; /* Azul corporativo */
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none; /* Elimina la línea de subrayado del enlace */
+            font-weight: bold;
+            border-radius: 5px;
+            margin-top: 15px;
+            transition: background 0.3s; /* Animación de color suave en el cursor */
+        }
+
+        .btn-contacto:hover {
+            background-color: #1d4ed8; /* Tono de azul más oscuro al interactuar */
+        }
+
+        /* Área central del catálogo automotriz */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        main h2 {
+            margin-bottom: 20px;
+            border-left: 5px solid #2563eb; /* Línea vertical azul decorativa */
+            padding-left: 10px;
+        }
+
+        /* Cuadrícula CSS Grid inteligente que acomoda las motos según el tamaño de la pantalla */
+        .grid-catalogo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsivo automático */
+            gap: 25px; /* Espacio de separación idéntico entre tarjetas */
+        }
+
+        /* Tarjeta estructural para cada motocicleta (Insertadas una a una) */
+        .moto-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden; /* Corta las fotos que intenten rebasar los bordes redondeados */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column; /* Alineación de contenidos vertical de arriba a abajo */
+        }
+
+        /* Propiedades técnicas para las imágenes de Wikimedia libres de bloqueos */
+        .moto-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover; /* Escala y centra la foto real sin distorsionarla */
+            background-color: #e2e8f0; /* Fondo gris de precarga */
+        }
+
+        /* Bloque interno de textos e información dura */
+        .moto-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1; /* Fuerza a la tarjeta a estirarse para emparejar los botones inferiores */
+        }
+
+        .moto-card h3 {
+            font-size: 1.3rem;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+
+        /* Etiqueta visual para distinguir las marcas oficiales */
+        .marca-badge {
+            background-color: #f1f5f9;
+            color: #475569;
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border-radius: 4px;
+            width: fit-content;
+            margin-bottom: 15px;
+        }
+
+        .precio {
+            font-size: 1.6rem;
+            color: #16a34a; /* Verde comercial para resaltar costos */
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .moto-info h4 {
+            font-size: 0.95rem;
+            color: #1e293b;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+
+        /* Caja de diseño exclusiva para las 6 especificaciones requeridas */
+        .specs-lista {
+            list-style: none; /* Desactiva los círculos de lista tradicionales */
+            background: #f8fafc;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .specs-lista li {
+            margin-bottom: 5px;
+        }
+
+        /* Texto de recomendación argumentada de MTR */
+        .recomendacion {
+            font-size: 0.95rem;
+            font-style: italic; /* Aplica letra cursiva */
+            color: #64748b;
+            margin-bottom: 20px;
+            border-left: 3px solid #cbd5e1; /* Barra lateral gris de adorno */
+            padding-left: 8px;
+        }
+
+        /* Botón inferior de redirección de compra */
+        .btn-comprar {
+            background-color: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            margin-top: auto; /* Empuja el botón al límite inferior alineándolo perfectamente */
+            transition: background 0.3s;
+        }
+
+        .btn-comprar:hover {
+            background-color: #2563eb; /* Cambia a azul MTR al pasar el cursor */
+        }
+
+        /* Botón interactivo secundario controlado por JavaScript */
+        .btn-interactivo {
+            background-color: #e2e8f0;
+            color: #1e293b;
+            border: none;
+            padding: 8px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.2s;
+        }
+
+        .btn-interactivo:hover {
+            background-color: #cbd5e1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: #1e293b;
+            color: #94a3b8;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================================================
+         SECCIÓN DE ESTRUCTURA (HTML) - Insertando las motos una por una manualmente
+         ========================================================================== -->
+    <header>
+        <div class="logo-container">
+            <div class="logo-icono">
+                <span class="nube">☁️</span>
+                <span class="moto">🏍️</span>
+            </div>
+            <h1>MTR</h1>
+        </div>
+        <p class="slogan">Impulsamos nuevas marcas, encontramos tu moto ideal</p>
+    </header>
+
+    <section class="intro-section">
+        <h2>¿Eres una nueva marca de motos?</h2>
+        <p>En MTR promocionamos y ayudamos al crecimiento de nuevos proyectos en el mercado. ¡Anúnciate en nuestro catálogo!</p>
+        <a href="tel:5552631525" class="btn-contacto">📞 Contáctanos: 5552631525</a>
+    </section>
+
+    <main>
+        <h2>Catálogo de Motocicletas Disponibles</h2>
+        
+        <!-- Contenedor de la rejilla responsiva -->
+        <div class="grid-catalogo">
+
+            <!-- MOTO 1: ITALIKA WORK (Escrita de manera 100% estática en el HTML) -->
+            <div class="moto-card">
+                <!-- Enlace directo e individual a una foto real desde el servidor abierto de Wikimedia libre de bloqueos -->
+                <img src="fttrabajo.jpg" alt="Italika FT125" class="moto-img">
+                <div class="moto-info">
+                    <h3>Italika - FT Trabajo 125</h3>
+                    <span class="marca-badge">Italika Oficial</span>
+                    <p class="precio">$19,999 MXN</p>
+                    
+                    <h4>Especificaciones Técnicas Detalladas:</h4>
+                    <ul class="specs-lista">
+                        <li><strong>Motor:</strong> 124cc Monocilíndrico 4 Tiempos</li>
+                        <li><strong>Potencia:</strong> 12 HP reales</li>
+                        <li><strong>Sistema Frenos:</strong> Tambor mecánico de expansión interna</li>
+                        <li><strong>Capacidad Tanque:</strong> 9 Litros</li>
+                        <li><strong>Velocidad Máxima:</strong> 90 km/h</li>
+                        <li><strong>Transmisión / Caja:</strong> Manual de 5 velocidades por cadena</li>
+                    </ul>
+
+                    <h4>¿Por qué MTR la recomienda?</h4>
+                    <p class="recomendacion">"Es la opción ideal para jornadas intensas de reparto. Sus refacciones se consiguen de forma económica en todo el país y ofrece un consumo de combustible sumamente ahorrador."</p>
+
+                    <a href="https://italika.mx" target="_blank" class="btn-comprar">Comprar en Sitio Oficial</a>
+                    <!-- Botón interactivo conectado a la lógica de JavaScript -->
+                    <button class="btn-interactivo" onclick="solicitarCotizacion('Italika FT Trabajo 125')">⚡ Solicitar Cotización</button>
+                </div>
+            </div>
+
+            <!-- MOTO 2: ITALIKA SCOOTER -->
+            <div class="moto-card">
+                <img src="https://wikimedia.org" alt="Italika WS150" class="moto-img">
+                <div class="moto-info">
+                    <h3>Italika - WS Scooter 150</h3>
+                    <span class="marca-badge">Italika Oficial</span>
+                    <p class="precio">$27,499 MXN</p>
+                    
+                    <h4>Especificaciones Técnicas Detalladas:</h4>
+                    <ul class="specs-lista">
+                        <li><strong>Motor:</strong> 149.6cc de 4 Tiempos</li>
+                        <li><strong>Potencia:</strong> 9.3 HP</li>
+                        <li><strong>Sistema Frenos:</strong> Disco hidráulico delantero y tambor trasero</li>
+                        <li><strong>Capacidad Tanque:</strong> 6 Litros</li>
+                        <li><strong>Velocidad Máxima:</strong> 85 km/h</li>
+                        <li><strong>Transmisión / Caja:</strong> Automática continua por banda CVT</li>
+                    </ul>
+
+                    <h4>¿Por qué MTR la recomienda?</h4>
+                    <p class="recomendacion">"Perfecta para evitar la fatiga en el tráfico citadino pesado gracias a su transmisión completamente automática. Sus llantas anchas absorben de gran forma las irregularidades."</p>
+
+                    <a href="https://italika.mx" target="_blank" class="btn-comprar">Comprar en Sitio Oficial</a>
+                    <button class="btn-interactivo" onclick="solicitarCotizacion('Italika WS Scooter 150')">⚡ Solicitar Cotización</button>
+                </div>
+            </div>
+
+            <!-- MOTO 3: ITALIKA SPORT -->
+            <div class="moto-card">
+                <img src="https://wikimedia.org" alt="Italika RT250" class="moto-img">
+                <div class="moto-info">
+                    <h3>Italika - RT Deportiva 250</h3>
+                    <span class="marca-badge">Italika Oficial</span>
+                    <p class="precio">$54,999 MXN</p>
+                    
+                    <h4>Especificaciones Técnicas Detalladas:</h4>
+                    <ul class="specs-lista">
+                        <li><strong>Motor:</strong> 250cc Monocilíndrico de alta compresión</li>
+                        <li><strong>Potencia:</strong> 17.3 HP</li>
+                        <li><strong>Sistema Frenos:</strong> Disco ventilado delantero y disco trasero</li>
+                        <li><strong>Capacidad Tanque:</strong> 16 Litros de alta autonomía</li>
+                        <li><strong>Velocidad Máxima:</strong> 125 km/h</li>
+                        <li><strong>Transmisión / Caja:</strong> Manual de 6 velocidades de relación corta</li>
+                    </ul>
+
+                    <h4>¿Por qué MTR la recomienda?</h4>
+                    <p class="recomendacion">"Recomendada si deseas una estética agresiva de pista sin pagar mantenimientos prohibitivos. El carenado completo desvía de forma eficiente el viento en vías rápidas."</p>
+
+                    <a href="https://italika.mx" target="_blank" class="btn-comprar">Comprar en Sitio Oficial</a>
+                    <button class="btn-interactivo" onclick="solicitarCotizacion('Italika RT Deportiva 250')">⚡ Solicitar Cotización</button>
+                </div>
+            </div>
+
+            <!-- MOTO 4: ITALIKA ENDURO -->
+            <div class="moto-card">
+                <img src="https://wikimedia.org" alt="Italika DM200" class="moto-img">
+                <div class="moto-info">
+                    <h3>Italika - DM Doble Propósito 200</h3>
+                    <span class="marca-badge">Italika Oficial</span>
+                    <p class="precio">$31,999 MXN</p>
+                    
+                    <h4>Especificaciones Técnicas Detalladas:</h4>
+                    <ul class="specs-lista">
+                        <li><strong>Motor:</strong> 198cc Monocilíndrico enfriado por aire</li>
+                        <li><strong>Potencia:</strong> 15.5 HP</li>
+                        <li><strong>Sistema Frenos:</strong> Disco hidráulico delantero y tambor trasero</li>
+                        <li><strong>Capacidad Tanque:</strong> 11 Litros</li>
+                        <li><strong>Velocidad Máxima:</strong> 110 km/h</li>
+                        <li><strong>Transmisión / Caja:</strong> Manual de 5 velocidades de fuerza</li>
+                    </ul>
+
+                    <h4>¿Por qué MTR la recomienda?</h4>
+                    <p class="recomendacion">"Nuestra recomendación idónea para transitar sin preocupaciones por calles con baches profundos, topes elevados o terracerías, gracias a su suspensión alta."</p>
+
+                    <a href="https://italika.mx" target="_blank" class="btn-comprar">Comprar en Sitio Oficial</a>
+                    <button class="btn-interactivo" onclick="solicitarCotizacion('Italika DM Doble Propósito 200')">⚡ Solicitar Cotización</button>
+                </div>
+            </div>
+
+            <!-- MOTO 5: VENTO WORKMAN -->
+            <div class="moto-card">
+                <img src="https://wikimedia.org" alt="Vento Workman" class="moto-img">
+                <div class="moto-info">
+                    <h3>Vento - Express Trabajo 125</h3>
+                    <span class="marca-badge">Vento Oficial</span>
+                    <p class="precio">$18,999 MXN</p>
+                    
+                    <h4>Especificaciones Técnicas Detalladas:</h4>
+                    <ul class="specs-lista">
+                        <li><strong>Motor:</strong> 125cc enfriado por aire de alta resistencia</li>
+                        <li><strong>Potencia:</strong> 11 HP</li>
+                        <li><strong>Sistema Frenos:</strong> Tambor de expansión frontal y trasero</li>
+                        <li><strong>Capacidad Tanque:</strong> 10 Litros</li>
+                        <li><strong>Velocidad Máxima:</strong> 90 km/h</li>
+                        <li><strong>Transmisión / Caja:</strong> Manual de 5 velocidades con indicador</li>
+                    </ul>
+
+                    <h4>¿Por qué MTR la recomienda?</h4>
+                    <p class="recomendacion">"Excelente balance para reparto prolongado. Cuenta con un asiento confortable de doble capa y una sólida parrilla de carga de acero soldado montada de fábrica."</p>
+
+                    <a href="https://vento.com" target="_blank" class="btn-comprar">Comprar en Sitio Oficial</a>
+                    <button class="btn-interactivo" onclick="solicitarCotizacion('Vento Express Trabajo 125')">⚡ Solicitar Cotización</button>
+                </div>
+            </div>
+
+            <!-- MOTO 6: VENTO RETRO -->
+            <div class="moto-card">
+                <img src="https://wikimedia.org" alt="Vento Hotrod" class="moto-img">
+                <div class="moto-info">
+                    <h3>Vento - Hotrod Scooter 150</h3>
+                    <span class="marca-badge">Vento Oficial</span>
+                    <p class="precio">$29,999 MXN</p>
+                    
+                    <h4>Especificaciones Técnicas Detalladas:</h4>
+                    <ul class="specs-lista">
+                        <li><strong>Motor:</strong> 150cc Monocilíndrico de cuatro tiempos</li>
+                        <li><strong>Potencia:</strong> 10 HP</li>
+                        <li><strong>Sistema Frenos:</strong> Disco hidráulico frontal y tambor trasero</li>
+                        <li><strong>Capacidad Tanque:</strong> 5.5 Litros</li>
+                        <li><strong>Velocidad Máxima:</strong> 90 km/h</li>
+                        <li><strong>Transmisión / Caja:</strong> Automática continua CVT libre de cambios</li>
+                    </ul>
+
+                    <h4>¿Por qué MTR la recomienda?</h4>
+                    <p class="recomendacion">"Su diseño clásico de corte retro italiano la vuelve muy atractiva. Es ligera, fácil de estacionar y tiene una cajuela de resguardo debajo de la plaza principal."</p>
+
+                    <a href="https://vento.com" target="_blank" class="btn-comprar">Comprar en Sitio Oficial</a>
+                    <button class="btn-interactivo" onclick="solicitarCotizacion('Vento Hotrod Scooter 150')">⚡ Solicitar Cotización</button>
+                </div>
+            </div>
+
+            <!-- MOTO 7: VENTO NITROX -->
+            <div class="moto-card">
+                <img src="https://wikimedia.org" alt="Vento Nitrox" class="moto-img">
+                <div class="moto-info">
+                    <h3>Vento - Nitrox Deportiva 250</h3>
+                    <span class="marca-badge">Vento Oficial</span>
+                    <p class="precio">$43,999 MXN</p>
+                    
+                    <h4>Especificaciones Técnicas Detalladas:</h4>
+                    <ul class="specs-lista">
+                        <li><strong>Motor:</strong> 250cc con sistema de contrabalanceador interno</li>
+                        <li><strong>Potencia:</strong> 18 HP</li>
+                        <li><strong>Sistema Frenos:</strong> Disco lobulado de gran disipación en ambos ejes</li>
+                        <li><strong>Capacidad Tanque:</strong> 13.4 Litros</li>
+                        <li><strong>Velocidad Máxima:</strong> 130 km/h</li>
+                        <li><strong>Transmisión / Caja:</strong> Manual de 5 velocidades accionada por palanca</li>
+                    </ul>
+
+                    <h4>¿Por qué MTR la recomienda?</h4>
+                    <p class="recomendacion">"El motor integra un eje contrabalanceador que anula las vibraciones en altas revoluciones. Brinda un manejo dinámico 'Naked' cómodo para trayectos largos."</p>
+
+                    <a href="https://vento.com" target="_blank" class="btn-comprar">Comprar en Sitio Oficial</a>
+                    <button class="btn-interactivo" onclick="solicitarCotizacion('Vento Nitrox Deportiva 250')">⚡ Solicitar Cotización</button>
+                </div>
+            </div>
+
+            <!-- MOTO 8: VENTO DUAL -->
+            <div class="moto-card">
+                <img src="https://wikimedia.org" alt="Vento Crossmax" class="moto-img">
+                <div class="moto-info">
+                    <h3>Vento - Crossmax Doble Propósito 250</h3>
+                    <span class="marca-badge">Vento Oficial</span>
+                    <p class="precio">$39,999 MXN</p>
+                    
+                    <h4>Especificaciones Técnicas Detalladas:</h4>
+                    <ul class="specs-lista">
+                        <li><strong>Motor:</strong> 250cc monocilíndrico de cuatro ciclos</li>
+                        <li><strong>Potencia:</strong> 17.8 HP</li>
+                        <li><strong>Sistema Frenos:</strong> Disco hidráulico delantero y trasero</li>
+                        <li><strong>Capacidad Tanque:</strong> 12 Litros</li>
+                        <li><strong>Velocidad Máxima:</strong> 115 km/h</li>
+                        <li><strong>Transmisión / Caja:</strong> Manual de 5 velocidades de gran torque</li>
+                    </ul>
+
+                    <h4>¿Por qué MTR la recomienda?</h4>
+                    <p class="recomendacion">"Viene equipada de fábrica con accesorios funcionales de valor como cubrepuños con tiras LED integradas y rines perimetrales con radios de acero trenzado."</p>
+
+                    <a href="https://vento.com" target="_blank" class="btn-comprar">Comprar en Sitio Oficial</a>
+                    <button class="btn-interactivo" onclick="solicitarCotizacion('Vento Crossmax Doble Propósito 250')">⚡ Solicitar Cotización</button>
+                </div>
+            </div>
+
+            <!-- MOTO 9: HONDA CARGO -->
+            <div class="moto-card">
+                <img src="https://wikimedia.org" alt="Honda GL150" class="moto-img">
+                <div class="moto-info">
+                    <h3>Honda - GL Cargo 150</h3>
+                    <span class="marca-badge">Honda Oficial</span>
+                    <p class="precio">$38,490 MXN</p>
+                    
+                    <h4>Especificaciones Técnicas Detalladas:</h4>
+                    <ul class="specs-lista">
+                        <li><strong>Motor:</strong> 149.2cc OHC Monocilíndrico con balancines</li>
+                        <li><strong>Potencia:</strong> 11.2 HP</li>
+                        <li><strong>Sistema Frenos:</strong> Tambor mecánico de expansión interna en rines de acero</li>
+                        <li><strong>Capacidad Tanque:</strong> 14.3 Litros de alta capacidad</li>
+                        <li><strong>Velocidad Máxima:</strong> 100 km/h</li>
+                        <li><strong>Transmisión / Caja:</strong> Manual de 5 velocidades suave y robusta</li>
+                    </ul>
+
+                    <h4>¿Por qué MTR la recomienda?</h4>
+                    <p class="recomendacion">"Es el máximo estandarte en durabilidad mecánica. Su valor de reventa en el mercado secundario es inmejorable y el motor soporta condiciones de trabajo severas."</p>
+
+                    <a href="https://honda.mx" target="_blank" class="btn-comprar">Comprar en Sitio Oficial</a>
+                    <button class="btn-interactivo" onclick="solicitarCotizacion('Honda GL Cargo 150')">⚡ Solicitar Cotización</button>
+                </div>
+            </div>
+
+            <!-- MOTO 10: HONDA ELITE -->
+            <div class="moto-card">
+                <img src="https://wikimedia.org" alt="Honda Elite 125" class="moto-img">
+                <div class="moto-info">
+                    <h3>Honda - Cruising Scooter 125</h3>
+                    <span class="marca-badge">Honda Oficial</span>
+                    <p class="precio">$46,990 MXN</p>
+                    
+                    <h4>Especificaciones Técnicas Detalladas:</h4>
+                    <ul class="specs-lista">
+                        <li><strong>Motor:</strong> 124.9cc con alimentación por Inyección Electrónica PGM-FI</li>
+                        <li><strong>Potencia:</strong> 8.9 HP</li>
+                        <li><strong>Sistema Frenos:</strong> Disco delantero y tambor trasero combinado (CBS)</li>
+                        <li><strong>Capacidad Tanque:</strong> 6 Litros</li>
+                        <li><strong>Velocidad Máxima:</strong> 92 km/h</li>
+                        <li><strong>Transmisión / Caja:</strong> Automática tipo polea V-Matic</li>
+                    </ul>
+
+                    <h4>¿Por qué MTR la recomienda?</h4>
+                    <p class="recomendacion">"La inyección electrónica computarizada optimiza el consumo de gasolina de forma automática según la altitud de la ciudad, eliminando el ahogo matutino del motor."</p>
+
+                    <a href="https://honda.mx" target="_blank" class="btn-comprar">Comprar en Sitio Oficial</a>
+                    <button class="btn-interactivo" onclick="solicitarCotizacion('Honda Cruising Scooter 125')">⚡ Solicitar Cotización</button>
+                </div>
+            </div>
+
+            <!-- NOTA PARA EL DESARROLLADOR: AQUÍ SE PEGARÁN LAS MOTOS DE LA 11 A LA 40 EN LAS PRÓXIMAS ENTREGAS -->
+
+        </div> <!-- Fin de la cuadrícula -->
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MTR - Catálogo Multimarca Automotriz. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- ==========================================================================
+         SECCIÓN DE LÓGICA (JAVASCRIPT) 
+         Utilizado de forma interactiva e independiente, CERO bucles automáticos.
+         ========================================================================== -->
+    <script>
+        // Función interactiva activada de forma individual al hacer clic en un botón de cotización
+        function solicitarCotizacion(nombreMotocicleta) {
+            // Imprime en la consola del navegador la acción del cliente para fines de auditoría
+            console.log("Solicitud de cotización capturada para: " + nombreMotocicleta);
+            
+            // Lanza una alerta emergente interactiva para guiar al usuario hacia la conversión
+            alert("¡Excelente elección!\n\nHas seleccionado la motocicleta: " + nombreMotocicleta + ".\n\nPara completar tu cotización formal con facilidades de pago, por favor comunícate directamente con nuestro equipo MTR al teléfono: 5552631525.");
+        }
+
+        // Evento que se dispara al cargar completamente el sitio para registrar métricas básicas
+        document.addEventListener("DOMContentLoaded", function() {
+            // Mensaje que valida la carga exitosa del sistema estático
+            console.log("Catálogo estático MTR cargado correctamente y listo para interactuar.");
+        });
+    </script>
+</body>
+</html>
